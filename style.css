@@ -1,0 +1,103 @@
+:root {
+  --accent: #c77dff;
+  --accent-2: #ffafcc;
+  --bg: #fff0f5;
+}
+
+/* reset */
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:"Inter",sans-serif;
+  background: var(--bg);
+  color:#333;
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  overflow-x:hidden;
+}
+h1,h2,h3{font-family:"Playfair Display",serif;margin:0}
+
+/* Animated flower background (soft GIF) */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image: url("https://i.pinimg.com/originals/05/59/94/05599424bb5a1b7819956d0288559697.gif");
+  background-size: cover;
+  background-position:center;
+  opacity:0.2;
+  z-index:-1;
+}
+
+/* buttons */
+.btn{
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  border:none;color:#fff;padding:8px 16px;
+  border-radius:10px;cursor:pointer;font-weight:600;
+  transition:transform .3s;
+}
+.btn:hover{transform:scale(1.05)}
+.btn.ghost{background:transparent;border:1px solid var(--accent);color:var(--accent)}
+
+/* header */
+.topbar{
+  background:rgba(255,255,255,0.7);
+  backdrop-filter:blur(8px);
+  display:flex;justify-content:space-between;align-items:center;
+  padding:16px 24px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.1);
+}
+
+/* layout */
+.wrap{max-width:1000px;margin:20px auto;padding:0 16px;flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+
+/* card */
+.card{
+  background:rgba(255,255,255,0.9);
+  border-radius:12px;padding:16px;
+  box-shadow:0 12px 30px rgba(0,0,0,0.1);
+  transition:transform .3s, opacity .4s;
+  animation:fadeIn .6s ease;
+}
+.card:hover{transform:translateY(-8px)}
+.card h3{color:var(--accent)}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:.9rem;color:#666}
+.actions{display:flex;gap:8px}
+
+/* modal */
+.modal{
+  position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,0.4);z-index:10;
+}
+.modal.hidden{display:none}
+.modal-inner{
+  background:white;padding:20px;border-radius:12px;width:90%;max-width:500px;
+  animation:pop .4s ease;
+}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+input,textarea{
+  width:100%;margin:8px 0;padding:10px;border-radius:8px;border:1px solid #ccc;
+}
+
+/* footer */
+.footer{text-align:center;padding:16px;background:rgba(255,255,255,0.6)}
+
+/* Pink bubble for "No posts yet" */
+.no-posts{
+  background: #ffafcc;
+  color: white;
+  padding: 20px;
+  border-radius: 50px;
+  text-align:center;
+  font-weight:600;
+  box-shadow:0 8px 20px rgba(0,0,0,0.1);
+  animation:bubblepop .6s ease;
+}
+@keyframes bubblepop{
+  from{transform:scale(.8);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+/* animations */
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
